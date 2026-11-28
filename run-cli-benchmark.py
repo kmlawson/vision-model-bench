@@ -15,6 +15,8 @@ import time
 ROOT = Path(__file__).resolve().parent
 CONFIGS = {
     'agy': [(f'gemini-3.8-flash-{effort}', f'gemini-3.8-flash-{effort}', effort)
+            for effort in ('low', 'medium', 'high')] +
+           [(f'gemini-4-neon-{effort}', f'gemini-4-neon-{effort}', effort)
             for effort in ('low', 'medium', 'high')],
     'llm': [(f'claude-{family}-5.5', f'anthropic/claude-{family}-5-5', None)
             for family in ('opus', 'haiku', 'sonnet')] +
