@@ -35,6 +35,27 @@ class CodexResponseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runner.codex_response('{"type":"turn.completed","usage":{}}', Path(directory) / 'missing.md')
 
+    def test_tool_use_invalidates_even_a_completed_extraction(self):
+        events = [{'type': 'item.completed', 'item': {'type': 'command_execution', 'command': 'cat reference.md'}},
+                  {'type': 'turn.completed', 'usage': {}}]
+        with tempfile.TemporaryDirectory() as directory:
+            final = Path(directory) / 'final.md'
+            final.write_text('extraction')
+            with self.assertRaisesRegex(ValueError, 'Protocol violation'):
+                runner.codex_response('\n'.join(map(json.dumps, events)), final)
+
+    def test_disabled_host_diagnostic_is_not_tool_use(self):
+        diagnostic = {'type': 'error', 'message': 'Code mode will fail closed'}
+        events = [{'type': 'item.completed', 'item': diagnostic},
+                  {'type': 'turn.completed', 'usage': {}}]
+        with tempfile.TemporaryDirectory() as directory:
+            final = Path(directory) / 'final.md'
+            final.write_text('original extraction')
+            response = runner.codex_response('\n'.join(map(json.dumps, events)), final)
+            self.assertEqual(response['response'], 'original extraction')
+            self.assertEqual(response['tool_items'], [])
+            self.assertEqual(response['cli_diagnostics'], [diagnostic])
+
 
 class LLMResponseTests(unittest.TestCase):
     def test_nonempty_provider_refusal_is_a_failed_request(self):

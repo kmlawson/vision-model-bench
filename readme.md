@@ -47,6 +47,7 @@ Run the installed CLIs using:
 python3 run-cli-benchmark.py agy --workers 3
 python3 run-cli-benchmark.py llm --models claude-opus-5.5 claude-haiku-5.5 claude-sonnet-5.5 --workers 3
 python3 run-cli-benchmark.py codex --models gpt-6.1-sol-low gpt-6.1-sol-medium gpt-6.1-sol-high --workers 3
+python3 run-cli-benchmark.py codex --models gpt-6.2-sol-low gpt-6.2-sol-medium gpt-6.2-sol-high gpt-6.2-sol-xhigh gpt-6.2-sol-max --workers 1
 python3 run-cli-benchmark.py codex --models gpt-6-astra-low-cli gpt-6-luna-low-cli gpt-6-luna-medium-cli gpt-6-luna-high-cli --workers 1
 python3 run-cli-benchmark.py llm --models qwen3.5-35b-a3b qwen3.7-flash qwen3.8-flash --workers 1
 python3 run-cli-benchmark.py llm --models kimi-k3.1-pro --workers 1
@@ -62,6 +63,8 @@ CLI reruns of Astra Low and Luna Low/Medium/High use directories ending in `-cli
 
 GPT-6.1 Sol runs use the installed Codex CLI at low, medium, and high effort. In this CLI, `-p` selects a configuration profile; `codex exec` is the noninteractive command. Each image is attached with `--image` in a fresh temporary workspace, using explicit `model_reasoning_effort`, a read-only sandbox, ephemeral sessions, and no user configuration. The shared extraction prompt is followed by an instruction to return only the extraction without using tools. Raw JSONL events and stderr are retained. `stdout.json` is a normalized wrapper around the original final message and reported turn usage; reported reasoning tokens are shown without adding them again to output-token totals.
 
+GPT-6.2 Sol runs use `gpt-6.2-sol` through Codex CLI 0.172.0 at low, medium, high, xhigh, and max effort, consecutively in that order with `--workers 1`. Each of the eight images starts a fresh request with the unchanged extraction prompt. The current Codex runner additionally wraps the entire CLI in a macOS `sandbox-exec` policy that denies access to this repository and the original Codex home (except installed packages). Each request uses a verified copy of its canonical image and a fresh Codex home containing only copied authentication; prior sessions, results, reference texts, and user configuration are excluded. Shell, browser, web search, plugins, apps, image-viewing tools, and delegation are disabled. A preflight verifies repository reads are denied and checks the model-visible context and exposed tools. Its audit is saved in each task's `isolation` metadata. Remaining bookkeeping/resource/patch tools are not used; any tool event invalidates the extraction. Evaluation runs separately after extraction. This remains the original single-inspection visual-extraction category, not the proposed tools-enabled category.
+
 Qwen runs use `openrouter/qwen/qwen3.5-35b-a3b`, `openrouter/qwen/qwen3.7-flash`, and `openrouter/qwen/qwen3.8-flash` through the installed `llm-openrouter` plugin. These models run consecutively with `--workers 1`, with one fresh request per image and provider-default reasoning settings. Canonical input images are attached directly. The dashboard includes reasoning tokens, cached tokens, and provider-reported charges from the raw OpenRouter usage object. These are recorded charges, rather than estimates from a pricing table. See [OpenRouter usage accounting](https://github.com/OpenRouterTeam/docs/blob/main/cookbook/administration/usage-accounting.mdx) for the reported fields.
 
 Kimi K3.1 Pro uses `openrouter/moonshotai/kimi-k3.1-pro` through `llm-openrouter`, with provider-default reasoning settings. Each canonical PNG is attached directly in a fresh request. Inputs run consecutively using the same prompts and 660-second timeout as the earlier CLI benchmarks; original responses, timing, tokens, and provider-reported charges are retained. This is the existing visual-extraction category; the future blind-with-analysis plan is not enabled.
@@ -71,6 +74,8 @@ The additional October OpenRouter cohort includes DeepSeek V4.1 Flash 1017, MiMo
 For Claude, the itinerary PNG needs lossless recompression to fit the provider's encoded image limit. Its prepared attachment is retained under `raw/inputs/`; identical decoded pixels are verified and recorded in the manifest. The canonical input in `files/` stays unchanged. Failed transport attempts are retained under `raw/attempts/`.
 
 The runner resumes completed tasks without overwriting their outputs. Its `--models`, `--tasks`, and `--date` options can select a subset or a new run date.
+
+Future requests have a 20-minute (1,200-second) hard timeout, recorded per task. This default was increased on 2026-11-30 while the GPT-6.2 Sol cohort was underway; that already-running process was left untouched and retains its original 660-second limit.
 
 ## Future blind-with-analysis category
 

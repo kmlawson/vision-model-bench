@@ -2,7 +2,7 @@
 
 Open [the interactive dashboard](index.html) or [the live site](https://kmlawson.github.io/vision-model-bench/). The dashboard is a single offline HTML file with embedded input images, accuracy scores, colored extraction review, timing, tokens, and reported costs.
 
-32 finished configurations, 240 saved extractions out of 256 tasks. Active runs are excluded until finished. Failed or missing final responses score zero; the eight corrected Markdown files are ground truth.
+37 finished configurations, 280 saved extractions out of 296 tasks. Active runs are excluded until finished. Failed or missing final responses score zero; the eight corrected Markdown files are ground truth.
 
 | Configuration | Date | Backend | Saved | Content F1 | Number F1 | Status | Details |
 |---|---|---|---:|---:|---:|---|---|
@@ -11,6 +11,11 @@ Open [the interactive dashboard](index.html) or [the live site](https://kmlawson
 | [gemini-4-neon-high](gemini-4-neon-high/2026-11-28/) | 2026-11-28 | agy | 8/8 | 98.83% | 97.00% | completed | [Metadata](gemini-4-neon-high/2026-11-28/run.json) |
 | [gemini-4-neon-low](gemini-4-neon-low/2026-11-28/) | 2026-11-28 | agy | 8/8 | 98.73% | 94.52% | completed | [Metadata](gemini-4-neon-low/2026-11-28/run.json) |
 | [Claude Opus 5.5](claude-opus-5.5/2026-10-12/) | 2026-10-12 | llm | 8/8 | 97.94% | 94.17% | completed | [Metadata](claude-opus-5.5/2026-10-12/run.json) |
+| [GPT-6.2 Sol Low](gpt-6.2-sol-low/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.56% | 92.95% | completed | [Metadata](gpt-6.2-sol-low/2026-11-30/run.json) |
+| [GPT-6.2 Sol Xhigh](gpt-6.2-sol-xhigh/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.49% | 90.73% | completed | [Metadata](gpt-6.2-sol-xhigh/2026-11-30/run.json) |
+| [GPT-6.2 Sol High](gpt-6.2-sol-high/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.48% | 90.71% | completed | [Metadata](gpt-6.2-sol-high/2026-11-30/run.json) |
+| [GPT-6.2 Sol Max](gpt-6.2-sol-max/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.29% | 90.27% | completed | [Metadata](gpt-6.2-sol-max/2026-11-30/run.json) |
+| [GPT-6.2 Sol Medium](gpt-6.2-sol-medium/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.22% | 90.29% | completed | [Metadata](gpt-6.2-sol-medium/2026-11-30/run.json) |
 | [gpt-6-astra-low-cli](gpt-6-astra-low-cli/2026-10-13/) | 2026-10-13 | codex | 8/8 | 95.98% | 87.00% | completed | [Metadata](gpt-6-astra-low-cli/2026-10-13/run.json) |
 | [gpt-6-astra-low](gpt-6-astra-low/2026-10-12/) | 2026-10-12 | Codex fresh subagents | 8/8 | 95.85% | 87.75% | completed | [Metadata](gpt-6-astra-low/2026-10-12/run.json) |
 | [gpt-6.1-sol-low](gpt-6.1-sol-low/2026-10-12/) | 2026-10-12 | codex | 8/8 | 95.61% | 87.91% | completed | [Metadata](gpt-6.1-sol-low/2026-10-12/run.json) |
@@ -43,4 +48,4 @@ Exact prompts, input hashes, model settings, original responses, and failure det
 
 The earlier Astra agent run uses earlier prompt revisions. CLI reruns have names ending in `-cli`; the original agent runs remain available. Agent time and token counts were not captured and remain unavailable. CLI timing includes startup; task totals sum request durations. Provider-reported charges are shown where available. Claude itinerary attachments were losslessly recompressed with identical decoded pixels.
 
-Rebuild this index, the HTML dashboard, and the evaluation report with `python3 results/build-index.py`. Completed model runs are committed and pushed as they finish.
+Rebuild this index, the HTML dashboard, and the evaluation report with `python3 results/build-index.py`.
