@@ -35,7 +35,9 @@ CONFIGS = {
             ('mistral-large-4', 'mistral/mistral-large-4', None),
             ('gemini-4-argon', 'gemini/gemini-4-argon', None),
             ('gpt-6-astra-high-openrouter', 'openrouter/openai/gpt-6-astra', 'high')],
-    'codex': [(f'gpt-6.2-sol-{effort}', 'gpt-6.2-sol', effort)
+    'codex': [(f'gpt-6.2-astra-{effort}', 'gpt-6.2-astra', effort)
+              for effort in ('low', 'medium')] +
+             [(f'gpt-6.2-sol-{effort}', 'gpt-6.2-sol', effort)
               for effort in ('low', 'medium', 'high', 'xhigh', 'max')] +
              [(f'gpt-6.1-sol-{effort}', 'gpt-6.1-sol', effort)
               for effort in ('low', 'medium', 'high')] +

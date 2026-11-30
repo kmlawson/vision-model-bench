@@ -2,7 +2,7 @@
 
 Open [the interactive dashboard](index.html) or [the live site](https://kmlawson.github.io/vision-model-bench/). The dashboard is a single offline HTML file with embedded input images, accuracy scores, colored extraction review, timing, tokens, and reported costs.
 
-37 finished configurations, 280 saved extractions out of 296 tasks. Active runs are excluded until finished. Failed or missing final responses score zero; the eight corrected Markdown files are ground truth.
+39 finished configurations, 296 saved extractions out of 312 tasks. Active runs are excluded until finished. Failed or missing final responses score zero; the eight corrected Markdown files are ground truth.
 
 | Configuration | Date | Backend | Saved | Content F1 | Number F1 | Status | Details |
 |---|---|---|---:|---:|---:|---|---|
@@ -10,6 +10,8 @@ Open [the interactive dashboard](index.html) or [the live site](https://kmlawson
 | [Gemini 4 Argon Medium](gemini-4-argon/2026-10-26/) | 2026-10-26 | llm | 8/8 | 98.88% | 96.60% | completed | [Metadata](gemini-4-argon/2026-10-26/run.json) |
 | [gemini-4-neon-high](gemini-4-neon-high/2026-11-28/) | 2026-11-28 | agy | 8/8 | 98.83% | 97.00% | completed | [Metadata](gemini-4-neon-high/2026-11-28/run.json) |
 | [gemini-4-neon-low](gemini-4-neon-low/2026-11-28/) | 2026-11-28 | agy | 8/8 | 98.73% | 94.52% | completed | [Metadata](gemini-4-neon-low/2026-11-28/run.json) |
+| [GPT-6.2 Astra Low](gpt-6.2-astra-low/2026-11-30/) | 2026-11-30 | codex | 8/8 | 98.36% | 93.33% | completed | [Metadata](gpt-6.2-astra-low/2026-11-30/run.json) |
+| [GPT-6.2 Astra Medium](gpt-6.2-astra-medium/2026-11-30/) | 2026-11-30 | codex | 8/8 | 98.22% | 93.36% | completed | [Metadata](gpt-6.2-astra-medium/2026-11-30/run.json) |
 | [Claude Opus 5.5](claude-opus-5.5/2026-10-12/) | 2026-10-12 | llm | 8/8 | 97.94% | 94.17% | completed | [Metadata](claude-opus-5.5/2026-10-12/run.json) |
 | [GPT-6.2 Sol Low](gpt-6.2-sol-low/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.56% | 92.95% | completed | [Metadata](gpt-6.2-sol-low/2026-11-30/run.json) |
 | [GPT-6.2 Sol Xhigh](gpt-6.2-sol-xhigh/2026-11-30/) | 2026-11-30 | codex | 8/8 | 97.49% | 90.73% | completed | [Metadata](gpt-6.2-sol-xhigh/2026-11-30/run.json) |
